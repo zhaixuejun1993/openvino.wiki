@@ -2,7 +2,7 @@
 
 ## General resources
 
-* [[Getting started[Started](https://github.com/openvinotoolkit/openvino/wiki/GettingStarted)]]
+* [[Getting started|Started]]
 * [[Contribute|Contribute]]
   * [[Google Summer of Code|GoogleSummerofCode]]
 
