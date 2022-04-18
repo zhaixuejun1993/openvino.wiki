@@ -5,7 +5,8 @@ OpenVINO adopted a lightweight header-only library [**pybind11**](https://github
 A simple example about how to wrap OpenVINO API in Python will be shown here. 
 
 * Step 1: Explicit the interface of OpenVINO will be wrap to Python, the interface can be complemented by users or the existed API in OpenVINO.
-For example, ov::Core API "[std::map<std::string, Version> get_versions(const std::string& device_name) const](https://github.com/openvinotoolkit/openvino/blob/22398ac9cd6c945127ff8732dba7208a8ffe686d/src/inference/include/openvino/runtime/core.hpp#L69)" will be wrap to Python here: 
+
+   For example, ov::Core API "[std::map<std::string, Version> get_versions(const std::string& device_name) const](https://github.com/openvinotoolkit/openvino/blob/22398ac9cd6c945127ff8732dba7208a8ffe686d/src/inference/include/openvino/runtime/core.hpp#L69)" will be wrap to Python here: 
    ```cpp
    * @brief Returns device plugins version information.
    * Device name can be complex and identify multiple devices at once like `HETERO:CPU,GPU`;
