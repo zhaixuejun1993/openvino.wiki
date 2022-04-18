@@ -33,8 +33,8 @@
   * Bindings
     * c
     * Python
+      * [[Overview]]
       * [[tutorials]]
-      * [[test]]
       * [[How to wrap new API]]
 
 
