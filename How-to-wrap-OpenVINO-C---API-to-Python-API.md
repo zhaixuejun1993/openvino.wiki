@@ -15,6 +15,7 @@ For example, ov::Core API "[std::map<std::string, Version> get_versions(const st
    * @return A vector of versions.
    std::map<std::string, Version> get_versions(const std::string& device_name) const;
    ```
+* Step 2: 
 Step1 wrap to a Python API
    ```cpp
     cls.def("get_versions",
