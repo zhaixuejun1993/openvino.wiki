@@ -15,22 +15,39 @@ For example, ov::Core API "[std::map<std::string, Version> get_versions(const st
    * @return A vector of versions.
    std::map<std::string, Version> get_versions(const std::string& device_name) const;
    ```
-* Step 2: 
-Step1 wrap to a Python API
+* Step 2: enable pybind11, include pybind11 header file & create related python module:
+   
+   For ov::Core API "[get_versions](https://github.com/openvinotoolkit/openvino/blob/22398ac9cd6c945127ff8732dba7208a8ffe686d/src/inference/include/openvino/runtime/core.hpp#L69)", the statement at [pyopenvino/pyopenvino.cpp](https://github.com/openvinotoolkit/openvino/blob/master/src/bindings/python/src/pyopenvino/pyopenvino.cpp):
    ```cpp
-    cls.def("get_versions",
-            &ov::Core::get_versions,
-            py::arg("device_name"),
-            R"(
-                Returns device plugins version information.
-
-                :param device_name: Device name to identify a plugin.
-                :type device_name: str
-                :return: Plugin version information.
-                :rtype: Dict[str, openvino.runtime.Version]
-            )");
+   #include <pybind11/pybind11.h>    // include the header of pybind11
+   namespace py = pybind11;          // using the name space of pybind11
+   PYBIND11_MODULE(pyopenvino, m){   // create python module
+      regclass_Core(m);              // related OpenVINO ov::Core related APIs (including API "get_versions")
+   }
    ```
-Step2 add function test
+* Step 3: Wrap OpenVINO C++ interface to Python:
+
+   For ov::Core API "[get_versions](https://github.com/openvinotoolkit/openvino/blob/22398ac9cd6c945127ff8732dba7208a8ffe686d/src/inference/include/openvino/runtime/core.hpp#L69)", the wrap define at [pyopenvino/core/core.cpp](https://github.com/openvinotoolkit/openvino/blob/master/src/bindings/python/src/pyopenvino/core/core.cpp):
+   ```cpp
+   void regclass_Core(py::module m) {
+       py::class_<ov::Core, std::shared_ptr<ov::Core>> cls(m, "Core");
+       .......
+       cls.def("get_versions",                        // the name of Python API
+               &ov::Core::get_versions,               // the implement of Python API with C++
+               py::arg("device_name"),                // the parameters
+               R"(                                    // the Python API description, which will be show in Python "help(get_versions)"
+                   Returns device plugins version information.
+
+                   :param device_name: Device name to identify a plugin.
+                   :type device_name: str
+                   :return: Plugin version information.
+                   :rtype: Dict[str, openvino.runtime.Version]
+               )");
+   }
+   ```
+* Step 4: Add functional test for the new Python API:
+   
+   For ov::Core API "[get_versions](https://github.com/openvinotoolkit/openvino/blob/22398ac9cd6c945127ff8732dba7208a8ffe686d/src/inference/include/openvino/runtime/core.hpp#L69)", the test define at [python/tests/test_inference_engine/test_core.py](https://github.com/openvinotoolkit/openvino/blob/master/src/bindings/python/tests/test_inference_engine/test_core.py)
    ```cpp
    def test_get_version(device):
        ie = Core()
