@@ -19,4 +19,4 @@ All Python APIs for OpenVINO Runtime related code are put in [bindings/python](h
 * [openvino/offline_transformations](https://github.com/openvinotoolkit/openvino/tree/master/src/bindings/python/src/openvino/offline_transformations) provides Python API for the set of transformations which are used in low precision models.
 * [openvino/preprocess](https://github.com/openvinotoolkit/openvino/tree/master/src/bindings/python/src/openvino/preprocess) provides preprocess related Python APIs.
 * [openvino/runtime](https://github.com/openvinotoolkit/openvino/tree/master/src/bindings/python/src/openvino/runtime) provides OpenVINO runtime APIs of core, model, inference, inference request and so on.
-
+[pyopenvino](https://github.com/openvinotoolkit/openvino/tree/master/src/bindings/python/src/pyopenvino) implement the C++ interface wrap to Python job with [pybind11](https://github.com/pybind/pybind11/tree/d71ba0cb73616c493d35699a8a9283aa64ef0f6b)
