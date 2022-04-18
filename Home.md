@@ -33,8 +33,9 @@
   * Bindings
     * c
     * Python
-      * [[Overview]]
-      * [[tutorials]]
-      * [[How to wrap new API]]
+      * [[Overview of OpenVINO Runtime Python API]]
+      * [[How to run OpenVINO Python examples]]
+      * [[How to build new Python APP with OpenVINO Python API]]
+      * [[How to wrap OpenVINO C++ API to Python API]]
 
 
