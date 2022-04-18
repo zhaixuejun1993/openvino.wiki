@@ -59,3 +59,4 @@ For example, ov::Core API "[std::map<std::string, Version> get_versions(const st
        assert hasattr(version[device], "description"), "Returned version has no field 'description'"
        assert hasattr(version[device], "build_number"), "Returned version has no field 'build_number'"
    ```
+For now, an OpenVINO C++ interface had been wrapt to a Python interface. 
