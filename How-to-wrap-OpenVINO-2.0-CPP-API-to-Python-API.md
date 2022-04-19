@@ -1,7 +1,7 @@
 ## Depends on pybind11
 OpenVINO adopted a lightweight header-only library [**pybind11**](https://github.com/pybind/pybind11/tree/d71ba0cb73616c493d35699a8a9283aa64ef0f6b) to expose C++ types in Python, which mainly to create Python bindings of existing C++ code. The detail of pybind11 please refer to [pybind11.readthedocs.io](https://pybind11.readthedocs.io/en/latest/)
 
-## Example: wrap an OpenVINO C++ API to Python API
+## Example: wrap an OpenVINO 2.0 C++ API to Python API
 A simple example about how to wrap OpenVINO API in Python will be shown here. 
 
 * Step 1: Explicit the interface of OpenVINO will be wrap to Python, the interface can be complemented by users or the existed API in OpenVINO.
